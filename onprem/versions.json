@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "payload": {
+    "produit": "alco-one",
+    "publie_le": "2026-10-01",
+    "versions": [
+      {
+        "version": "0.1.0",
+        "date": "2026-10-01",
+        "notes": [
+          {
+            "cle": "socle",
+            "texte": "évolution — instance on-premise pilotée par une licence signée : modules, organisations et support scellés par l'éditeur, sans console super admin"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — amorçage au premier démarrage : organisations, administrateurs, établissements et catalogues créés depuis alco.setup.json"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — l'administrateur d'une organisation modifie son nom, son pays et son logo, et réinitialise le mot de passe d'un membre"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — l'image ne contient plus de clé JWT de développement ; les clés sont générées au premier démarrage"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — SSO : l'exception « localhost » n'autorise plus d'hôte arbitraire ; tickets à usage unique partagés via Redis"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — support : un ticket n'est plus lisible depuis une autre organisation"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — l'aide ouvre le centre de support de l'éditeur en étant déjà identifié, sans mot de passe (licence réémise requise) ; les tickets ne sont plus conservés sur l'instance"
+          },
+          {
+            "cle": "socle",
+            "texte": "correctif — le logo d'organisation est servi par une route publique hors /admin"
+          },
+          {
+            "cle": "alm-ecoulement",
+            "texte": "correctif — la garde du module Écoulement s'applique aussi à ses routes d'API"
+          },
+          {
+            "cle": "alm-irrbb",
+            "texte": "correctif — la garde du module IRRBB s'applique à ses routes d'API"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "correctif — la garde du module Liquidité s'applique à ses routes d'API"
+          },
+          {
+            "cle": "raf",
+            "texte": "correctif — la garde du module RAF s'applique à ses routes d'API"
+          },
+          {
+            "cle": "etats-cerber",
+            "texte": "évolution — les états CERBER deviennent un module licenciable"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — mises à jour depuis l'application : badge « Mise à jour disponible », vérification périodique des versions publiées (signées), page Mises à jour et modale de progression ; la mise à jour depuis le terminal reste possible"
+          },
+          {
+            "cle": "socle",
+            "texte": "correctif — mise à jour : un fichier .env aux fins de ligne Windows ne rend plus la progression illisible"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — images : un changement de version ne reconstruit plus l'installation des dépendances"
+          }
+        ]
+      }
+    ]
+  },
+  "signature": "BH-LBqGp_WF4DoJ8PmqzR7z8SmuKiNrik7WHPoyR-p4YNoZlsbrTNUVo5C_1C5hoXvjCh3RTF_1JrtXKgj_LCg"
+}
