@@ -5,6 +5,48 @@
     "publie_le": "2026-10-01",
     "versions": [
       {
+        "version": "0.1.1",
+        "date": "2026-10-01",
+        "notes": [
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — référentiel de classement versionné, consultable et éditable compte par compte ; le moteur lit la version en vigueur"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — seuils ouverts à tout indicateur, par zone et par banque ; indicateurs par défaut fixés par la banque ; ROA et ROE dans la Synthèse"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — la provenance des données accompagne les résultats"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "correctif — les valeurs à imputer sont classées selon le sens de leur solde"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — référentiel liquidité versionné (v1.1) avec comparaison des versions et réglages bornés ; seuils fusionnés en un seul endroit"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — le moteur lit les données du Template Données d'Entrée ; onglet Complétude des données et feuille PARAM. Établissement"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "correctif — « aucune alerte » n'est plus lu comme « 0 % »"
+          },
+          {
+            "cle": "alm-irrbb",
+            "texte": "correctif — les variations de sensibilité comparent deux arrêtés réels, en cascade temps / prix / volume"
+          },
+          {
+            "cle": "gpo",
+            "texte": "évolution — scénarios de stress et paliers de sensibilité versés au profil"
+          }
+        ]
+      },
+      {
         "version": "0.1.0",
         "date": "2026-10-01",
         "notes": [
@@ -76,5 +118,5 @@
       }
     ]
   },
-  "signature": "BH-LBqGp_WF4DoJ8PmqzR7z8SmuKiNrik7WHPoyR-p4YNoZlsbrTNUVo5C_1C5hoXvjCh3RTF_1JrtXKgj_LCg"
+  "signature": "zR5Mbiv6t80KOs5r-bOyehEq47BtiEPQ1wiLt_GpRe4smsU9HNt8hbdIvcRDHPESA1r_PzQ1VoZ2IzamVOFeDQ"
 }
