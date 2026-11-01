@@ -2,8 +2,202 @@
   "schema": 1,
   "payload": {
     "produit": "alco-one",
-    "publie_le": "2026-10-01",
+    "publie_le": "2026-11-01",
     "versions": [
+      {
+        "version": "0.1.2",
+        "date": "2026-11-01",
+        "notes": [
+          {
+            "cle": "socle",
+            "texte": "évolution — instance on-prem : HTTPS automatique dès que le certificat de la banque est déposé dans reverse-proxy/certs/ ; noms d'hôtes réglés dans le .env (ALCO_HOTE_*) ; plus aucun fichier livré à modifier"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — stockage des fichiers fourni par SeaweedFS dans le compose (sans lui, les résultats de calcul ne pouvaient pas être écrits) ; télémétrie coupée ; identifiants ALCO_S3_* (anciens noms ALCO_MINIO_* acceptés). Le .env doit recevoir ALCO_S3_ACCESS_KEY et ALCO_S3_SECRET_KEY avant la mise à jour"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — console web du stockage, désactivée par défaut : identifiant obligatoire, consultation seule"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — commande de copie vérifiée d'un stockage S3 vers un autre (passage de MinIO à SeaweedFS)"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — résultats de calcul rangés par moteur et par date, avec un manifeste ; la suppression d'un arrêté et la rétention emportent tous ses fichiers"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — calculs fiabilisés : chaque calcul tourne dans un processus dédié et n'est plus abandonné, doublé ni relancé sans fin ; admission selon un budget mémoire réglable ; un seul calcul à la fois par défaut"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — un calcul peut être annulé par l'utilisateur ou arrêté depuis la supervision ; durée maximale ramenée à 20 minutes ; un calcul annulé efface ses fichiers"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — validation des calculs, qui lève la mention « non validée » ; un calcul qui refuse de produire dit pourquoi à l'écran ; l'historique des évaluations se met à jour seul"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — performances : les cockpits ne chargent que ce qu'ils affichent, les lectures ne bloquent plus l'application, la mémoire consommée par les calculs est réduite"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — gouvernance des accès : rôles par organisation, rôles personnalisés (vierges ou copiés d'un rôle existant), grille des droits appliquée, visa et séparation des tâches ; le périmètre d'attribution est retiré"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — membres : suspension, retrait sans suppression, déverrouillage et mot de passe temporaire posés par l'administrateur, historique des accès, export Excel"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — journal d'audit exportable en Excel"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — gouvernance des données : lignage réel de l'arrêté, qualité des données des sources, rapprochement balance / détails ; la banque lit ses contrôles de données, distincts de la maintenance de l'éditeur"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — import : modèle au format des feuilles de la banque, variantes d'en-têtes tolérées, dictionnaire du modèle documenté ; un dépôt partiel peut reprendre les feuilles du dépôt précédent ; le Template Unique est retiré"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — les codes de la banque se traduisent une fois, au même endroit ; une modalité se désigne par son code, son libellé ou un synonyme"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — zone et devise déduites du pays ; conventions des masters UMOA et CEMAC revues (overnight, intérêts courus, dépôts non échéancés selon BCBS d368) ; une banque CEMAC est traitée de bout en bout"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — paramétrage : un écran par module sur un socle commun ; bandeau de contexte et unité des montants partagés entre les cockpits ; études listées par date du dernier import réussi"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — rapports : rapports standard par module, « Mes rapports » (analyses figées), production en lot, historique des versions, vérification d'un fichier, un seul menu Exporter par écran"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — comité ALCO : dossier de séance en PowerPoint, circuits de remise des états réglementaires et de la séance"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — stress tests : dispositif de configuration, et analyses dans chaque module concerné"
+          },
+          {
+            "cle": "socle",
+            "texte": "correctif — une diffusion de rapport sans relais SMTP n'est plus annoncée comme envoyée"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — politique de mots de passe et de sessions propre à la banque, posée à l'installation et réglable par son administrateur"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — polices servies par l'application et la documentation, sans appel à Google ; images frontend construites avec Node 24"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — SaaS : déployé comme une instance on-premise de l'éditeur (mêmes images, compose commun), porte d'entrée HTTPS fournie, amorçage automatique au démarrage"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — taux moyens et MNI dans la structure, la rémunération et la Synthèse ; lecture en encours ou en taux ; référentiel 1.2 avec compensations paramétrables"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — position de change en quatre indicateurs à seuils, avec des plafonds effectifs ; seuils d'alerte et limites de la banque appliqués à la lecture"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — réserves obligatoires calculées : historique, sources, coefficients et dates réglables, qualification automatique, pénalités estimées"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — la banque compose sa Synthèse et choisit ses indicateurs suivis ; onglet Évolution en historique et comparaison ; contrôles gouvernables, présentés en diagnostic"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "correctif — audit des calculs : huit anomalies corrigées (résultats en version 2) ; un axe de gestion vide avertit au lieu de bloquer l'analyse"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — les cinq ratios calculés sur le référentiel versionné (v1.3), avec le détail poste par poste, la composition de chaque ratio et la série des arrêtés"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — états DEC 2062 et 2063 exportés en Excel au format du formulaire et rapprochés de la balance ; rattachement des comptes dès l'import, avec le chemin suivi pour chacun"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — seuils et limites réglés depuis Paramètres ▸ Seuils ; réserves obligatoires admises au LCR"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "correctif — défauts du moteur corrigés : poids absent compté pour zéro, attributs booléens lus comme du texte, signe des mesures d'établissement, recomposition LCR / NSFR"
+          },
+          {
+            "cle": "alm-ecoulement",
+            "texte": "évolution — intérêts courus traités comme un poste ; dépôts non échéancés et épargne selon BCBS d368 ; hypothèses comportementales et hors bilan échéancé appliqués par le moteur"
+          },
+          {
+            "cle": "alm-ecoulement",
+            "texte": "évolution — bilan ALM budgété lu dans la projection de référence, comparé au bilan statique, avec un contrôle à l'arrêté"
+          },
+          {
+            "cle": "alm-ecoulement",
+            "texte": "évolution — variations des gaps calculées par le worker, à la demande, et non plus à l'ouverture de l'écran"
+          },
+          {
+            "cle": "alm-irrbb",
+            "texte": "évolution — IRRBB par scénario et par devise, convention de marge, série de refixation, MNI sur le bilan constant ; écrans revus"
+          },
+          {
+            "cle": "alm-irrbb",
+            "texte": "correctif — les variations de sensibilité comparent des arrêtés d'études différentes ; l'enregistrement des fonds propres fonctionne"
+          },
+          {
+            "cle": "alm-tci",
+            "texte": "évolution — module TCI / FTP : moteur de campagne, courbe par défaut, douze rubriques, contrôles"
+          },
+          {
+            "cle": "projection",
+            "texte": "évolution — nouveau module Projection dynamique : générations, taux, MNI, résultat, fonds propres, ratios, bilan fermé ; cycle de vie brouillon, soumise, validée"
+          },
+          {
+            "cle": "projection",
+            "texte": "évolution — reprise du PMT et de la production nouvelle de la banque (feuilles ALM.6 et ALM.7), écart au plan, atelier PMT et capital planning ; projection de référence partagée avec les autres modules"
+          },
+          {
+            "cle": "gpo",
+            "texte": "évolution — cockpit réorganisé en rubriques, cartes repliables, matrice stratégique qui suit les chocs de taux et de liquidité ; résultats qui suivent le bandeau de contexte"
+          },
+          {
+            "cle": "ilaap",
+            "texte": "évolution — chocs exprimés par agrégat ; rapport standard"
+          },
+          {
+            "cle": "raf",
+            "texte": "évolution — module refondu : vue d'ensemble, fiches indicateurs, dépassements et plans d'action, historique, atelier de calibrage des seuils ; sept écrans licenciables séparément"
+          },
+          {
+            "cle": "risk-management",
+            "texte": "évolution — moteur Risk Management intégré ; écrans crédit, marché et opérationnel refondus"
+          },
+          {
+            "cle": "rm-fodep",
+            "texte": "évolution — états UMOA et déclarations FODEP complétés, validation sécurisée"
+          },
+          {
+            "cle": "etats-cerber",
+            "texte": "évolution — écrans alignés sur les règles des restitutions"
+          }
+        ]
+      },
       {
         "version": "0.1.1",
         "date": "2026-10-01",
@@ -118,5 +312,5 @@
       }
     ]
   },
-  "signature": "zR5Mbiv6t80KOs5r-bOyehEq47BtiEPQ1wiLt_GpRe4smsU9HNt8hbdIvcRDHPESA1r_PzQ1VoZ2IzamVOFeDQ"
+  "signature": "H-_0bGj04Roquc_enmcy6oU1VCodTaeCn-Nppq65hPes7fu-AennCrjVdzkIvbc2D7FMZ2GWjfouu0vHVHRFBg"
 }
