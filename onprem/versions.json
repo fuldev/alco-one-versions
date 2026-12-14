@@ -2,8 +2,70 @@
   "schema": 1,
   "payload": {
     "produit": "alco-one",
-    "publie_le": "2026-11-01",
+    "publie_le": "2026-12-14",
     "versions": [
+      {
+        "version": "0.1.3",
+        "date": "2026-12-14",
+        "notes": [
+          {
+            "cle": "socle",
+            "texte": "sécurité — AVANT LA MISE À JOUR (on-prem) : sans certificat dans reverse-proxy/certs/, poser ALCO_HTTP_AUTORISE=1 dans le .env, sinon alco-upgrade.sh s'arrête, instance intacte"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — UNE FOIS (instances en 0.1.2) : redéposer l'archive du dossier de déploiement, puis lancer sudo ./alco-upgrade.sh 0.1.3 depuis le terminal ; ensuite le dossier suit la version et les mises à jour repassent par l'application"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — APRÈS LA MISE À JOUR : lancer une fois, dans alco-worker, python -m app.scripts.trier_les_lots_publies (d'abord avec --dry-run)"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — instance on-prem durcie : mot de passe de la base exigé, Redis protégé, réseaux séparés, secrets générés à l'installation, liste des versions signée revérifiée avant toute mise à jour"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — connexion et sessions : verrouillage par adresse et non plus par compte, politique de la banque appliquée à toutes les sessions, mot de passe temporaire valable sept jours, code de double authentification à usage unique"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — chaque écran exige une permission ; connexions externes contrôlées (SFTP par clé ou mot de passe, empreinte du serveur vérifiée) ; fichiers de plus de 500 Mo ou piégés refusés"
+          },
+          {
+            "cle": "socle",
+            "texte": "sécurité — dépendances figées et sans vulnérabilité connue ; mots de passe initiaux hors des journaux ; documentation de l'API fermée"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — sauvegarde quotidienne de la base (alco-sauvegarde.sh) et restauration (alco-restauration.sh), avec alerte si la sauvegarde de la nuit manque"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — dépôts de classeurs et récupération des connexions dans le service de calcul : barre de progression, annulation, reprise, mémoire indépendante de la taille ; date d'arrêté contrôlée contre le classeur"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — service de calcul : un calcul trop gros ne part pas, un calcul bloqué s'arrête, avec un motif clair ; Informix lu aussi en SQLI"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "correctif — calcul beaucoup plus rapide et sobre en mémoire (2 millions de lignes : de 28,8 à 2,9 Go) ; résultats identiques"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "correctif — calcul plus rapide et sobre en mémoire (2 millions de lignes : de 849 à 75 s) ; résultats identiques"
+          },
+          {
+            "cle": "alm-ecoulement",
+            "texte": "correctif — calcul plus rapide et sobre en mémoire (6,3 millions de lignes : de 13 à 2,3 Go) ; dépôt de la Balance PCEC suivi à l'écran"
+          },
+          {
+            "cle": "alm-irrbb",
+            "texte": "correctif — mêmes gains que l'écoulement (6,3 millions de lignes : de 9,9 à 2,9 Go) ; résultats identiques"
+          }
+        ]
+      },
       {
         "version": "0.1.2",
         "date": "2026-11-01",
@@ -312,5 +374,6 @@
       }
     ]
   },
-  "signature": "H-_0bGj04Roquc_enmcy6oU1VCodTaeCn-Nppq65hPes7fu-AennCrjVdzkIvbc2D7FMZ2GWjfouu0vHVHRFBg"
+  "signature": "RMLYUkFHYXDkTuZSCgGiXfXhVlvqteY_iI21xcHUwMqvTEMkN0ozeSCyEpZXux2jorW1uN1jjMUJx8qA4635Dg",
+  "signature_maj": "35ZvglMM7AVl_X1fkidSwGEpwK8ATxQyBZ0_I1s-GmuMW26DYCZN3xzq-rf2YUe9Cl5Ab6VPXE_oaOxRsUNUAQ"
 }
