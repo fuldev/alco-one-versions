@@ -2,8 +2,66 @@
   "schema": 1,
   "payload": {
     "produit": "alco-one",
-    "publie_le": "2026-12-14",
+    "publie_le": "2026-12-17",
     "versions": [
+      {
+        "version": "0.1.4",
+        "date": "2026-12-17",
+        "notes": [
+          {
+            "cle": "socle",
+            "texte": "correctif — premier accès, mot de passe réinitialisé ou expiré : la page du compte s'ouvre et le mot de passe peut être changé (elle restait en attente en 0.1.3)"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — APRÈS LA MISE À JOUR (banques UMOA) : relancer les calculs de liquidité des arrêtés suivis ; les règles ont changé et les ratios peuvent différer de ceux de la 0.1.3"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — modèle de données UMOA : colonne facultative COTE_MARCHE_ETRANGER_ORGANISE dans « GPO. Titres », reprise dans les tables et procédures des connecteurs fournis"
+          },
+          {
+            "cle": "socle",
+            "texte": "correctif — session : renouvellement fiabilisé, une coupure passagère ne déconnecte plus ; l'étude et l'arrêté choisis sont gardés par organisation et par périmètre, social ou consolidé"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — dossier du comité : chapitres plus clairs, Stress Test et RAF sélectionnés d'office (ils peuvent être retirés)"
+          },
+          {
+            "cle": "socle",
+            "texte": "évolution — contrôles : chaque ratio mène à ses causes, aux lignes concernées et à la correction à faire ; suivi des corrections entre deux dépôts, avec export"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — référentiel UMOA 1.22 : DEC 2062, DEC 2063, EL01 et EL03 revus (titres, garanties, impayés, financements confirmés, change à terme, emprunts à terme garantis)"
+          },
+          {
+            "cle": "alm-liquidite",
+            "texte": "évolution — ratios partiels présentés avec leur assiette, les montants écartés et leurs causes ; validation rattachée au résultat, à sa version et à sa date"
+          },
+          {
+            "cle": "alm-change",
+            "texte": "correctif — position du bilan et du hors bilan lue sur un même écoulement et une même base de fonds propres ; les plafonds sont ceux que l'établissement renseigne"
+          },
+          {
+            "cle": "alm-irrbb",
+            "texte": "correctif — périmètre EVE, ventilation des taux et couverture de la marge distingués ; MNI centrale de référence reliée au TCI"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "évolution — segmentation de la clientèle : correspondances proposées depuis la balance et aperçu de leurs effets avant enregistrement ; « Entreprise non financière » ou « PME » seules demandent de préciser la forme de l'entreprise (contrôle C22)"
+          },
+          {
+            "cle": "analyse-bilan",
+            "texte": "correctif — taux moyens, concentration et actifs liquides : populations retenues, couverture et exclusions affichées ; le nom du client prime sur l'intitulé du compte"
+          },
+          {
+            "cle": "gpo",
+            "texte": "évolution — inventaire des titres rapproché du bilan par compte et par devise, avec export"
+          }
+        ]
+      },
       {
         "version": "0.1.3",
         "date": "2026-12-14",
@@ -374,6 +432,6 @@
       }
     ]
   },
-  "signature": "RMLYUkFHYXDkTuZSCgGiXfXhVlvqteY_iI21xcHUwMqvTEMkN0ozeSCyEpZXux2jorW1uN1jjMUJx8qA4635Dg",
-  "signature_maj": "35ZvglMM7AVl_X1fkidSwGEpwK8ATxQyBZ0_I1s-GmuMW26DYCZN3xzq-rf2YUe9Cl5Ab6VPXE_oaOxRsUNUAQ"
+  "signature": "P6DZicGi2J6kwt1kBl5pMDk7GKU4SNVeGnvktyV-Z79dz3FwBlWayS-zTRLWS2anKkwjDjD4LkyutB_nu3m1BQ",
+  "signature_maj": "tCiDjvX9WNH0yXwkIKNgg3918hUnp-LXdUMN_zE2mQe7p7onFXusaP4RwZeLs4Auyg9pmh3JK3vkz2AFYnEGDw"
 }
